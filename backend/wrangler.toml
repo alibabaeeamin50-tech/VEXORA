@@ -5,5 +5,9 @@ compatibility_date = "2026-12-28"
 workers_dev = true
 
 [vars]
-ENVIRONMENT = "development"
+ENVIRONMENT = "production"
 FRONTEND_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://alibabaeeamin50-tech.github.io"
+
+[[kv_namespaces]]
+binding = "MARKET_CACHE"
+id = "f21b83e97490403790c1071644748eba"

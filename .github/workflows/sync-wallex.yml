@@ -1,0 +1,24 @@
+name: Sync Wallex Market Data to KV
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # هر ۵ دقیقه
+  workflow_dispatch:         # اجرای دستی
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync market data to Cloudflare KV
+        run: node .github/workflows/sync-market-data.js
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
