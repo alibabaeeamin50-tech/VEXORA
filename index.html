@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vexora</title>
     <script>
-      // GitHub Pages SPA: بازیابی مسیر بعد از ریدایرکت 404
       (function () {
         var redirect = sessionStorage.getItem('spa_redirect');
         if (redirect) {
           sessionStorage.removeItem('spa_redirect');
-          window.history.replaceState(null, '', '/VEXORA' + redirect);
+          var path = redirect.replace('/VEXORA', '') || '/';
+          window.history.replaceState(null, '', '/VEXORA' + path);
         }
       })();
     </script>
