@@ -1,0 +1,984 @@
+/* ================== صفحه اصلی VEXORA ================== */
+
+.landing {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background:
+    radial-gradient(
+      ellipse at 15% -10%,
+      rgb(40 198 147 / 12%),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgb(255 255 255 / 4%),
+      transparent 35%
+    ),
+    var(--bg-main);
+}
+
+.landing-container {
+  width: min(1220px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ---------- هدر ---------- */
+.landing-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  border-bottom: 1px solid var(--border-soft);
+  background: rgb(12 18 15 / 82%);
+  backdrop-filter: blur(18px);
+}
+
+.landing-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 74px;
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.landing-nav a {
+  transition: color 150ms ease;
+}
+
+.landing-nav a:hover {
+  color: var(--brand-primary);
+}
+
+.landing-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.landing-ghost-link {
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  transition: 150ms ease;
+}
+
+.landing-ghost-link:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.landing-cta {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #34dda6, #1eb583);
+  box-shadow: 0 12px 30px rgb(40 198 147 / 22%);
+  color: #06231a;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.landing-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgb(40 198 147 / 30%);
+}
+
+.landing-cta-small {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+.landing-cta-ghost {
+  border-color: var(--border-default);
+  background: rgb(255 255 255 / 3%);
+  box-shadow: none;
+  color: var(--text-primary);
+}
+
+.landing-cta-ghost:hover {
+  border-color: #3b7454;
+  background: rgb(40 198 147 / 8%);
+  box-shadow: none;
+}
+
+/* ---------- هیرو ---------- */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 56px;
+}
+
+.landing-hero-glow {
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  width: 720px;
+  height: 720px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgb(40 198 147 / 14%),
+    transparent 60%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.landing-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.landing-eyebrow {
+  display: inline-block;
+  color: #7fcda5;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  direction: ltr;
+  text-align: right;
+}
+
+.landing-hero-copy h1 {
+  margin: 18px 0 16px;
+  font-size: clamp(32px, 4.6vw, 54px);
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+}
+
+.landing-hero-copy h1 span {
+  color: var(--brand-primary);
+}
+
+.landing-hero-copy p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 2.1;
+}
+
+.landing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.landing-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 26px 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.landing-hero-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.landing-hero-points svg {
+  color: var(--brand-primary);
+}
+
+/* پنل زنده هیرو */
+.landing-hero-panel {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #2b4937;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgb(40 198 147 / 12%),
+      transparent 45%
+    ),
+    linear-gradient(150deg, #16231b, #121a15);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 35%);
+}
+
+.landing-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.landing-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  box-shadow: 0 0 0 5px rgb(40 198 147 / 14%);
+  animation: landing-pulse 2.4s ease-in-out infinite;
+}
+
+.landing-panel-time {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+@keyframes landing-pulse {
+  50% {
+    box-shadow: 0 0 0 9px rgb(40 198 147 / 4%);
+  }
+}
+
+.landing-feature-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 3%);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.landing-feature-card:hover {
+  border-color: #3d7a57;
+  transform: translateY(-2px);
+}
+
+.landing-feature-loading {
+  min-height: 118px;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.landing-feature-info {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.landing-feature-symbol {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  direction: ltr;
+}
+
+.landing-feature-price {
+  color: var(--text-primary);
+  font-size: 20px;
+  direction: ltr;
+}
+
+.landing-feature-price small {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.landing-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.landing-stat-grid > div {
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 2%);
+}
+
+.landing-stat-grid span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.landing-stat-grid strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  direction: ltr;
+  text-align: right;
+}
+
+.landing-breadth {
+  padding: 4px 2px 0;
+}
+
+/* ---------- نوار نرخ متحرک ---------- */
+.landing-ticker {
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: rgb(16 25 20 / 70%);
+  direction: ltr;
+}
+
+.landing-ticker-loading {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+  direction: rtl;
+}
+
+.landing-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 34px;
+  animation: landing-ticker-scroll 48s linear infinite;
+}
+
+.landing-ticker:hover .landing-ticker-track {
+  animation-play-state: paused;
+}
+
+.landing-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.landing-ticker-symbol {
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.landing-ticker-symbol i {
+  padding: 0 2px;
+  color: #4d5d53;
+  font-style: normal;
+}
+
+.landing-ticker-price {
+  color: var(--text-primary);
+  direction: ltr;
+}
+
+@keyframes landing-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* ---------- بخش‌ها ---------- */
+.landing-section {
+  padding: 64px 0 8px;
+}
+
+.landing-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.landing-section-head h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(22px, 2.6vw, 30px);
+}
+
+.landing-section-head p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.landing-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6fd5ab;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.landing-text-link:hover {
+  color: #a1f0ce;
+}
+
+.landing-panel {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, #17211b, #141c17);
+  box-shadow: var(--shadow-card);
+}
+
+.landing-empty {
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.landing-skeleton {
+  min-height: 280px;
+  background: linear-gradient(
+    110deg,
+    #151f19,
+    #1b2820,
+    #151f19
+  );
+  background-size: 200% 100%;
+  animation: landing-shimmer 1.6s linear infinite;
+}
+
+@keyframes landing-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- پیشروهای بازار ---------- */
+.landing-movers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mover-card {
+  overflow: hidden;
+}
+
+.mover-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+}
+
+.mover-card-head strong {
+  flex: 1;
+}
+
+.mover-card-up {
+  background: linear-gradient(
+    90deg,
+    rgb(40 198 147 / 10%),
+    transparent
+  );
+  color: #6fd5ab;
+}
+
+.mover-card-down {
+  background: linear-gradient(
+    90deg,
+    rgb(226 124 128 / 10%),
+    transparent
+  );
+  color: #ef9a9d;
+}
+
+.mover-list {
+  display: grid;
+}
+
+.mover-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    auto
+    minmax(88px, auto)
+    auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background 150ms ease;
+}
+
+.mover-row:last-child {
+  border-bottom: 0;
+}
+
+.mover-row:hover {
+  background: rgb(255 255 255 / 3%);
+}
+
+.mover-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.mover-name {
+  min-width: 0;
+}
+
+.mover-name strong,
+.mover-name small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mover-name strong {
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.mover-name small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+  direction: ltr;
+  text-align: right;
+}
+
+.mover-price {
+  color: #dbe5de;
+  font-size: 12px;
+  direction: ltr;
+  text-align: right;
+}
+
+/* ---------- بازار زنده ---------- */
+.live-markets-panel {
+  overflow: hidden;
+}
+
+.live-markets-head,
+.live-markets-row {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 1.3fr)
+    minmax(96px, 0.8fr)
+    minmax(130px, 1fr)
+    minmax(92px, 0.8fr)
+    minmax(110px, 0.9fr)
+    minmax(118px, auto);
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+}
+
+.live-markets-head {
+  min-height: 44px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.live-markets-row {
+  min-height: 66px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background 150ms ease;
+}
+
+.live-markets-row:last-child {
+  border-bottom: 0;
+}
+
+.live-markets-row:hover {
+  background: rgb(255 255 255 / 3%);
+}
+
+.live-markets-row .market-asset-cell {
+  gap: 10px;
+}
+
+.live-markets-row .market-asset-cell strong {
+  color: #e3ebe5;
+  font-size: 12px;
+}
+
+.live-markets-row .market-asset-cell small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.live-markets-row .market-asset-symbol {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+
+.live-markets-price {
+  color: #edf3ee;
+  font-size: 13px;
+  direction: ltr;
+  text-align: right;
+}
+
+.live-markets-volume {
+  color: var(--text-muted);
+  font-size: 11px;
+  direction: ltr;
+  text-align: right;
+}
+
+.live-markets-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-markets-trade {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid #2e6a4b;
+  border-radius: 9px;
+  background: #173a29;
+  color: #75e0b5;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: 150ms ease;
+}
+
+.live-markets-trade:hover {
+  background: #1f4c36;
+}
+
+/* ---------- امکانات ---------- */
+.landing-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.landing-feature-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, #18241c, #131b16);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.landing-feature-tile:hover {
+  transform: translateY(-4px);
+  border-color: #3d7a57;
+  box-shadow: 0 18px 46px rgb(0 0 0 / 28%);
+}
+
+.landing-feature-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.landing-feature-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.landing-feature-access {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 4%);
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.landing-feature-tile h3 {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
+.landing-feature-tile p {
+  flex: 1;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 2.05;
+}
+
+.landing-feature-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #6fd5ab;
+  font-size: 12px;
+}
+
+/* ---------- نوار دعوت به اقدام ---------- */
+.landing-cta-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 46px;
+  padding: 30px;
+  border: 1px solid #2b4937;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      ellipse at 10% 50%,
+      rgb(40 198 147 / 16%),
+      transparent 45%
+    ),
+    linear-gradient(120deg, #17281e, #131e17);
+}
+
+.landing-cta-band h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+
+.landing-cta-band p {
+  max-width: 520px;
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.landing-cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- فوتر ---------- */
+.landing-footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--border-soft);
+  background: rgb(10 16 13 / 70%);
+}
+
+.landing-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 26px 0;
+}
+
+.landing-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.landing-footer-brand strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  direction: ltr;
+}
+
+.landing-footer-brand small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.landing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.landing-footer-links a:hover {
+  color: var(--brand-primary);
+}
+
+.landing-footer-note {
+  color: #58675e;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  direction: ltr;
+}
+
+/* ---------- پاسخ‌گویی ---------- */
+@media (max-width: 1040px) {
+  .landing-nav {
+    display: none;
+  }
+
+  .landing-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .landing-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-markets-head,
+  .live-markets-row {
+    grid-template-columns:
+      minmax(130px, 1.2fr)
+      minmax(90px, 0.8fr)
+      minmax(115px, 1fr)
+      minmax(86px, 0.8fr)
+      minmax(112px, auto);
+  }
+
+  .live-markets-head > :nth-child(5),
+  .live-markets-row > :nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .landing-container {
+    width: calc(100% - 28px);
+  }
+
+  .landing-hero {
+    padding: 42px 0 38px;
+  }
+
+  .landing-section {
+    padding: 44px 0 4px;
+  }
+
+  .landing-section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .landing-movers-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-cta-band {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .landing-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* جدول بازار زنده: دارایی، قیمت، تغییر، دکمه */
+  .live-markets-head,
+  .live-markets-row {
+    grid-template-columns:
+      minmax(120px, 1.4fr)
+      minmax(100px, 1fr)
+      minmax(74px, 0.7fr)
+      minmax(96px, auto);
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .live-markets-head > :nth-child(2),
+  .live-markets-row > :nth-child(2),
+  .live-markets-head > :nth-child(5),
+  .live-markets-row > :nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .mover-row {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      auto
+      auto;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .mover-row .sparkline {
+    display: none;
+  }
+
+  .mover-price {
+    display: none;
+  }
+
+  .landing-hero-panel {
+    padding: 15px;
+  }
+
+  .landing-feature-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .landing-ticker-track {
+    gap: 24px;
+  }
+
+  .live-markets-head,
+  .live-markets-row {
+    grid-template-columns:
+      minmax(104px, 1.3fr)
+      minmax(88px, 1fr)
+      minmax(66px, 0.7fr);
+    gap: 8px;
+  }
+
+  .live-markets-head > :nth-child(6),
+  .live-markets-row > :nth-child(6) {
+    display: none;
+  }
+
+  .landing-cta {
+    min-height: 42px;
+    padding: 0 16px;
+  }
+}

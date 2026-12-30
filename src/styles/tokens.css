@@ -1,0 +1,59 @@
+:root {
+  font-family: "Vazirmatn Variable", sans-serif;
+
+  /* Brand */
+  --brand-primary: #28c693;
+  --brand-primary-hover: #42d4a3;
+  --brand-primary-soft: #173c2d;
+
+  /* Background */
+  --bg-main: #0c120f;
+  --bg-sidebar: #101812;
+  --bg-surface: #151f19;
+  --bg-surface-raised: #19251e;
+
+  /* Text */
+  --text-primary: #edf3ee;
+  --text-secondary: #a4b1a8;
+  --text-muted: #78877e;
+
+  /* Borders */
+  --border-default: #29382f;
+  --border-soft: #202d25;
+
+  /* Status */
+  --success: #28c693;
+  --danger: #e27c80;
+  --warning: #d7b36d;
+  --info: #83aeea;
+
+  /* Semantic surfaces */
+  --surface-glass: rgb(21 31 25 / 78%);
+  --surface-hover: rgb(255 255 255 / 4%);
+  --positive-soft: rgb(40 198 147 / 12%);
+  --negative-soft: rgb(226 124 128 / 12%);
+  --brand-ring: 0 0 0 3px rgb(40 198 147 / 12%);
+
+  /* Type scale */
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 19px;
+  --fs-2xl: 26px;
+  --fs-3xl: 36px;
+
+  /* Geometry */
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 17px;
+  --radius-xl: 22px;
+
+  /* Shadows */
+  --shadow-card:
+    0 14px 40px rgb(0 0 0 / 12%);
+
+  --sidebar-width: 252px;
+  --topbar-height: 76px;
+}

@@ -1,0 +1,194 @@
+/* ---------- ابزارهای وضعیت ---------- */
+.text-up {
+  color: var(--success);
+}
+
+.text-down {
+  color: var(--danger);
+}
+
+/* ---------- Sparkline ---------- */
+.sparkline {
+  display: block;
+  color: var(--text-muted);
+}
+
+.sparkline-up {
+  color: var(--brand-primary);
+}
+
+.sparkline-down {
+  color: var(--danger);
+}
+
+.sparkline-empty {
+  display: inline-block;
+  width: 124px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--surface-hover);
+}
+
+/* ---------- DonutChart ---------- */
+.donut-chart {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.donut-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donut-center strong {
+  color: var(--text-primary);
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.donut-center span {
+  color: var(--text-muted);
+  font-size: var(--fs-2xs);
+}
+
+/* ---------- DepthChart ---------- */
+.depth-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.depth-grid-line {
+  stroke: rgb(255 255 255 / 6%);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.depth-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.depth-line-bid {
+  stroke: var(--success);
+}
+
+.depth-line-ask {
+  stroke: var(--danger);
+}
+
+.depth-mid-line {
+  stroke: rgb(255 255 255 / 18%);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.depth-label {
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.depth-label-bid {
+  fill: #6fd5ab;
+}
+
+.depth-label-ask {
+  fill: #ef9a9d;
+}
+
+.depth-chart-empty {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+/* ---------- PressureBar ---------- */
+.pressure-bar {
+  display: grid;
+  gap: 8px;
+}
+
+.pressure-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  direction: ltr;
+}
+
+.pressure-label-buy {
+  color: #6fd5ab;
+  font-weight: 600;
+}
+
+.pressure-label-sell {
+  color: #ef9a9d;
+  font-weight: 600;
+}
+
+.pressure-track {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.pressure-bar-compact .pressure-track {
+  height: 6px;
+}
+
+.pressure-fill {
+  display: block;
+  height: 100%;
+  transition: width 300ms ease;
+}
+
+.pressure-fill-buy {
+  background: linear-gradient(90deg, #1f9c74, #28c693);
+}
+
+.pressure-fill-sell {
+  background: linear-gradient(90deg, #e27c80, #b96468);
+}
+
+/* ---------- نشان‌های درصدی ---------- */
+.change-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  direction: ltr;
+}
+
+.change-pill.is-up {
+  background: var(--positive-soft);
+  color: #6fd5ab;
+}
+
+.change-pill.is-down {
+  background: var(--negative-soft);
+  color: #ef9a9d;
+}

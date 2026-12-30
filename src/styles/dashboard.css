@@ -1,0 +1,502 @@
+/* ================== داشبورد بازار ================== */
+
+.dashboard-page {
+  display: grid;
+  gap: 18px;
+}
+
+/* ---------- کارت‌های آماری ---------- */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dash-stat {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, #17241c, #131b16);
+}
+
+.dash-stat::after {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(40 198 147 / 12%),
+    transparent 65%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.dash-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.dash-stat-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.dash-stat-value {
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1.3;
+  direction: ltr;
+  text-align: right;
+}
+
+.dash-stat-value small {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.dash-stat-sub {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* ---------- شبکه اصلی ---------- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.dash-column {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.dash-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, #17211b, #141c17);
+  box-shadow: var(--shadow-card);
+}
+
+.dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.dash-card-head h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.dash-card-note {
+  color: var(--text-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6fd5ab;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dash-link:hover {
+  color: #a1f0ce;
+}
+
+.dash-empty {
+  display: block;
+  padding: 18px 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ---------- پیشروهای بازار ---------- */
+.dash-movers-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dash-mover-column {
+  min-width: 0;
+}
+
+.dash-mover-title {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dash-mover-title-up {
+  background: var(--positive-soft);
+  color: #6fd5ab;
+}
+
+.dash-mover-title-down {
+  background: var(--negative-soft);
+  color: #ef9a9d;
+}
+
+.dash-mover-list {
+  display: grid;
+  gap: 2px;
+}
+
+.dash-mover-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    auto
+    auto
+    auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  transition: background 150ms ease;
+}
+
+.dash-mover-row:hover {
+  background: var(--surface-hover);
+}
+
+.dash-mover-row .market-asset-cell {
+  min-width: 0;
+  gap: 8px;
+}
+
+.dash-mover-row .market-asset-cell strong {
+  color: #e3ebe5;
+  font-size: 11px;
+}
+
+.dash-mover-row .market-asset-cell small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.dash-mover-row .market-asset-symbol {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+
+.dash-mover-price {
+  color: #c7d3ca;
+  font-size: 11px;
+  direction: ltr;
+  text-align: right;
+}
+
+/* ---------- پرمعامله‌ترین بازارها ---------- */
+.dash-volume-list {
+  display: grid;
+  gap: 13px;
+}
+
+.dash-volume-row {
+  display: grid;
+  gap: 7px;
+  padding: 2px 0;
+  border-radius: 8px;
+}
+
+.dash-volume-name strong {
+  color: var(--text-primary);
+  font-size: 12px;
+  transition: color 150ms ease;
+}
+
+.dash-volume-row:hover .dash-volume-name strong {
+  color: var(--brand-primary);
+}
+
+.dash-volume-name small {
+  margin-right: 7px;
+  color: var(--text-muted);
+  font-size: 10px;
+  direction: ltr;
+}
+
+.dash-volume-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dash-volume-figures {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.dash-volume-figures strong {
+  color: #d7e2da;
+  font-size: 11px;
+  direction: ltr;
+}
+
+.dash-volume-figures em {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgb(40 198 147 / 10%);
+  color: #7fdcb4;
+  font-size: 10px;
+  font-style: normal;
+  direction: ltr;
+}
+
+.dash-volume-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.dash-volume-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1f9c74, #42d4a3);
+  transition: width 300ms ease;
+}
+
+/* ---------- سهم از حجم ---------- */
+.dash-dominance {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dash-legend {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dash-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.dash-legend-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+}
+
+.dash-legend-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-legend-item strong {
+  margin-right: auto;
+  color: var(--text-primary);
+  font-size: 11px;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* ---------- قدرت بازار ---------- */
+.dash-highlight-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dash-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 2%);
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.dash-highlight:hover {
+  border-color: #3b7454;
+  background: rgb(40 198 147 / 6%);
+}
+
+.dash-highlight small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.dash-highlight strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+/* ---------- میان‌برهای فضای معاملاتی ---------- */
+.dash-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dash-quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 13px;
+  background: rgb(255 255 255 / 2%);
+  transition: 160ms ease;
+}
+
+.dash-quick:hover {
+  transform: translateY(-2px);
+  border-color: #3d7a55;
+  background: rgb(40 198 147 / 6%);
+}
+
+.dash-quick-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.dash-quick-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.dash-quick-copy strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.dash-quick-copy small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.dash-quick-arrow {
+  flex: 0 0 auto;
+  color: #6fd5ab;
+}
+
+/* ---------- پاسخ‌گویی ---------- */
+@media (max-width: 1180px) {
+  .dash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1020px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .dash-movers-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .dash-dominance {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dash-dominance .donut-chart {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .dash-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dash-quick-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dash-mover-row {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      auto
+      auto;
+  }
+
+  .dash-mover-price {
+    display: none;
+  }
+
+  .dash-volume-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
