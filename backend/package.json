@@ -6,9 +6,12 @@
   "scripts": {
     "dev": "wrangler dev --port 8787",
     "deploy": "wrangler deploy",
+    "build:node": "tsc -p tsconfig.node.json",
+    "start": "node server.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@hono/node-server": "^1.19.20",
     "hono": "^5.0.6"
   },
   "devDependencies": {
